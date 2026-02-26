@@ -104,14 +104,9 @@ class PeeringRecommendationModel:
         # Create model
         self.model = self.create_model(**kwargs)
         
-        # Train with early stopping if using XGBoost and validation set provided
-        if self.model_type == 'xgboost' and X_val is not None:
-            self.model.fit(
-                X_train, y_train,
-                eval_set=[(X_val, y_val)],
-                early_stopping_rounds=20,
-                verbose=False
-            )
+        # Train model
+        if self.model_type == 'xgboost':
+            self.model.fit(X_train, y_train)
         else:
             self.model.fit(X_train, y_train)
         

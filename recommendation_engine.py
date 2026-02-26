@@ -6,7 +6,7 @@ This module provides recommendations for potential peering partners.
 
 import pandas as pd
 import numpy as np
-from typing import List, Dict, Tuple
+from typing import List, Dict, Tuple, Any
 import joblib
 from data_collector import DataCollector
 from feature_engineering import FeatureEngineer

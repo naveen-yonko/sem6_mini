@@ -1,0 +1,75 @@
+# Configuration file for Peering Partner Recommendation System
+
+# Data Sources
+data_sources:
+  bgp_data: "data/bgp_routes.csv"
+  as_relationships: "data/as_relationships.csv"
+  performance_metrics: "data/performance_metrics.csv"
+  peering_db: "data/peering_db.csv"
+  
+# Feature Engineering
+features:
+  network_features:
+    - as_degree
+    - as_rank
+    - network_type
+    - peering_policy
+  traffic_features:
+    - avg_traffic_volume
+    - traffic_growth_rate
+    - peak_ratio
+    - traffic_asymmetry
+  performance_features:
+    - avg_latency
+    - packet_loss_rate
+    - jitter
+    - bandwidth
+  relationship_features:
+    - common_neighbors
+    - as_path_length
+    - geographic_distance
+    
+# Model Parameters
+model:
+  type: "xgboost"  # Options: xgboost, random_forest, neural_network
+  test_size: 0.15
+  validation_size: 0.15
+  random_state: 42
+  
+# XGBoost Parameters
+xgboost:
+  n_estimators: 200
+  max_depth: 8
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  min_child_weight: 3
+  
+# Random Forest Parameters
+random_forest:
+  n_estimators: 200
+  max_depth: 15
+  min_samples_split: 10
+  min_samples_leaf: 4
+  
+# Recommendation Settings
+recommendation:
+  top_k: 10
+  min_confidence: 0.7
+  diversity_factor: 0.3
+  
+# Evaluation
+evaluation:
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1_score
+    - roc_auc
+    - ndcg
+    
+# Output
+output:
+  model_path: "models/"
+  results_path: "results/"
+  logs_path: "logs/"
